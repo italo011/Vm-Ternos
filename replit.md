@@ -5,11 +5,19 @@ Landing page profissional para MV Ternos, uma alfaiataria masculina com 5 anos d
 
 ## Recent Changes
 - **Data de Criação**: 11/11/2025
+- **Última Atualização**: 11/11/2025
 - Implementação completa da landing page com design dark/elegante
 - Configuração de design tokens (cores escuras, tipografia Playfair Display + Montserrat)
 - Todas as seções integradas com imagens e vídeos externos
-- Sistema de navegação smooth scroll
+- Sistema de navegação smooth scroll com menu mobile hamburger
 - Integração WhatsApp em todos os CTAs
+- **NOVAS MELHORIAS:**
+  - Hero renovado com badge "5 Anos de Excelência", título impactante e 2 CTAs
+  - Animações suaves de entrada (fade-in, slide-in) em Hero
+  - Nova seção "Por Que Escolher MV Ternos" com 4 cards de benefícios
+  - Botão "Comprar Produto" nos cards com URL da imagem incluída na mensagem
+  - Qualidade de imagens/vídeos otimizada (object-contain, sem cortes)
+  - Footer simplificado focando apenas em telefone para conversão
 
 ## Project Architecture
 
@@ -23,15 +31,16 @@ Landing page profissional para MV Ternos, uma alfaiataria masculina com 5 anos d
   - `Home.tsx`: Página principal com todas as seções
 
 - **Seções Principais**:
-  1. **Navegação**: Header fixo com logo, menu e botão WhatsApp
-  2. **Hero Carousel**: Carrossel automático com 4 imagens destacadas
+  1. **Navegação**: Header fixo com logo, menu desktop/mobile (hamburger) e botão WhatsApp
+  2. **Hero Carousel**: Carrossel automático com 4 imagens, badge destaque, título impactante, 2 CTAs e animações
   3. **Apresentação da Loja**: Vídeo aéreo e interno + descrição
-  4. **Ternos**: Vídeo apresentação + galeria com 6 produtos
-  5. **Coletes**: Vídeo apresentação + galeria com 3 produtos
+  4. **Ternos**: Vídeo apresentação + galeria com 6 produtos (botão "Comprar Produto")
+  5. **Coletes**: Vídeo apresentação + galeria com 3 produtos (botão "Comprar Produto")
   6. **Tabelas de Medidas**: Guias visuais para ternos e coletes
-  7. **Sobre**: História da empresa (5 anos) + estatísticas
-  8. **Footer**: Informações de contato e redes sociais
-  9. **Botão Flutuante**: WhatsApp sempre visível
+  7. **Por Que Escolher MV Ternos**: 4 cards de benefícios com ícones e hover effects
+  8. **Sobre**: História da empresa (5 anos) + estatísticas
+  9. **Footer**: Contato (apenas telefone) focado em conversão
+  10. **Botão Flutuante**: WhatsApp sempre visível com animação pulse
 
 ### Assets Externos
 Todas as imagens e vídeos são carregados de URLs externas (idoxegq.sufydely.com):
@@ -42,20 +51,28 @@ Todas as imagens e vídeos são carregados de URLs externas (idoxegq.sufydely.co
 
 ### WhatsApp Integration
 - Número: +55 35 98433-3493
-- Mensagem padrão: "Tenho interesse nesse produto: [Nome do Produto]"
-- Botões em: Navegação, Hero, cards de produtos, seções, footer, botão flutuante
+- Função helper: `getWhatsAppLink(message)` para gerar URLs sem duplicação de parâmetros
+- Mensagens:
+  - Padrão (CTAs gerais): "Tenho interesse nesse produto"
+  - Produtos: "Tenho interesse nesse produto: [Nome]\n\nFoto do produto: [URL da imagem]"
+- Botões em: Navegação desktop/mobile, Hero (2 CTAs), cards de produtos ("Comprar Produto"), seções, footer, botão flutuante
 
 ## Features
 - ✅ Design responsivo (mobile, tablet, desktop)
+- ✅ Menu mobile com hamburger (abre/fecha suavemente)
+- ✅ Hero com badge, título impactante, 2 CTAs e animações de entrada
 - ✅ Carrossel automático com controles manuais
 - ✅ Navegação smooth scroll
-- ✅ Cards de produtos com hover effects elegantes
-- ✅ Integração completa com WhatsApp
-- ✅ Vídeos de apresentação
+- ✅ Cards de produtos com hover effects elegantes e botão "Comprar Produto"
+- ✅ Integração completa com WhatsApp (inclui URL da imagem nos produtos)
+- ✅ Vídeos de apresentação (object-contain, sem cortes)
+- ✅ Imagens otimizadas (object-contain em produtos, preserva aspect ratio)
 - ✅ Tabelas de medidas visuais
+- ✅ Seção de benefícios com 4 cards e ícones
 - ✅ Botão flutuante com animação pulse
 - ✅ Header com efeito de backdrop blur ao scroll
 - ✅ SEO otimizado (meta tags, Open Graph)
+- ✅ Footer simplificado focado em conversão (apenas telefone)
 
 ## Tech Stack
 - React 18
