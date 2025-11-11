@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { MessageCircle, ChevronLeft, ChevronRight, Phone, MapPin, Mail, Instagram, Menu, X } from "lucide-react";
+import { MessageCircle, ChevronLeft, ChevronRight, Phone, MapPin, Mail, Instagram, Menu, X, Award, Clock, Users, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -70,31 +70,33 @@ const heroImages = [
 ];
 
 function ProductCard({ product }: { product: { id: number; name: string; image: string } }) {
-  const whatsappLink = getWhatsAppLink(`Tenho interesse nesse produto: ${product.name}`);
+  const whatsappMessage = `Tenho interesse nesse produto: ${product.name}\n\nFoto do produto: ${product.image}`;
+  const whatsappLink = getWhatsAppLink(whatsappMessage);
 
   return (
     <Card className="group overflow-hidden hover-elevate" data-testid={`card-product-${product.id}`}>
-      <div className="relative aspect-[3/4] overflow-hidden">
+      <div className="relative aspect-[3/4] overflow-hidden bg-black/5">
         <img
           src={product.image}
           alt={product.name}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
           data-testid={`img-product-${product.id}`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-        <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full transition-transform duration-300 group-hover:translate-y-0">
-          <h3 className="font-serif text-lg font-semibold text-white mb-3" data-testid={`text-product-name-${product.id}`}>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+          <h3 className="font-serif text-xl font-semibold text-white mb-4" data-testid={`text-product-name-${product.id}`}>
             {product.name}
           </h3>
           <Button
             asChild
-            className="w-full bg-primary hover:bg-primary/90"
-            data-testid={`button-whatsapp-${product.id}`}
+            size="lg"
+            className="w-full bg-primary hover:bg-primary/90 text-base font-semibold"
+            data-testid={`button-buy-${product.id}`}
           >
             <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="mr-2 h-4 w-4" />
-              Tenho Interesse
+              <MessageCircle className="mr-2 h-5 w-5" />
+              Comprar Produto
             </a>
           </Button>
         </div>
@@ -291,33 +293,50 @@ function HeroCarousel() {
             index === currentSlide ? "opacity-100" : "opacity-0"
           }`}
         >
-          <img src={image} alt={`Hero ${index + 1}`} className="h-full w-full object-cover" />
+          <img src={image} alt={`Hero ${index + 1}`} className="h-full w-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
         </div>
       ))}
 
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="container mx-auto px-6 text-center">
+          <div className="mb-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 backdrop-blur-sm border border-primary/30">
+            <Sparkles className="h-4 w-4 text-primary" />
+            <span className="text-sm font-semibold text-white">5 Anos de Excelência</span>
+          </div>
           <h1
-            className="font-serif text-5xl md:text-7xl font-bold text-white mb-6"
+            className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 animate-in fade-in slide-in-from-bottom-4 duration-1000"
             data-testid="text-hero-title"
           >
-            Elegância e Sofisticação
+            Elegância que<br />Transforma Momentos
           </h1>
-          <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto" data-testid="text-hero-subtitle">
-            Ternos e coletes masculinos de alta qualidade para todas as ocasiões
+          <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-200" data-testid="text-hero-subtitle">
+            Ternos e coletes masculinos de alta qualidade que valorizam sua imagem em todas as ocasiões especiais
           </p>
-          <Button
-            asChild
-            size="lg"
-            className="bg-primary hover:bg-primary/90 text-lg px-8 py-6"
-            data-testid="button-hero-whatsapp"
-          >
-            <a href={WHATSAPP_BASE_URL} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="mr-2 h-5 w-5" />
-              Fale Conosco no WhatsApp
-            </a>
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
+            <Button
+              asChild
+              size="lg"
+              className="bg-primary hover:bg-primary/90 text-lg px-10 py-7 shadow-2xl hover:shadow-primary/50"
+              data-testid="button-hero-whatsapp"
+            >
+              <a href={WHATSAPP_BASE_URL} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="mr-2 h-5 w-5" />
+                Fale Conosco Agora
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="text-lg px-10 py-7 bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white/20"
+              data-testid="button-hero-products"
+            >
+              <a href="#ternos">
+                Ver Coleção
+              </a>
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -377,10 +396,10 @@ function StorePresentation() {
               </a>
             </Button>
           </div>
-          <div className="relative aspect-video rounded-lg overflow-hidden">
+          <div className="relative aspect-video rounded-lg overflow-hidden bg-black">
             <video
               controls
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
               poster="https://idoxegq.sufydely.com/mv_ternos/Loja.jpeg"
               data-testid="video-store"
             >
@@ -408,8 +427,8 @@ function SuitsSection() {
         </div>
 
         <div className="mb-16">
-          <div className="relative aspect-video max-w-4xl mx-auto rounded-lg overflow-hidden mb-8">
-            <video controls className="w-full h-full object-cover" data-testid="video-suits">
+          <div className="relative aspect-video max-w-4xl mx-auto rounded-lg overflow-hidden mb-8 bg-black">
+            <video controls className="w-full h-full object-contain" data-testid="video-suits">
               <source src="https://idoxegq.sufydely.com/mv_ternos/video_apresentacao_ternos.mp4" type="video/mp4" />
               Seu navegador não suporta vídeos.
             </video>
@@ -440,8 +459,8 @@ function VestsSection() {
         </div>
 
         <div className="mb-16">
-          <div className="relative aspect-video max-w-4xl mx-auto rounded-lg overflow-hidden mb-8">
-            <video controls className="w-full h-full object-cover" data-testid="video-vests">
+          <div className="relative aspect-video max-w-4xl mx-auto rounded-lg overflow-hidden mb-8 bg-black">
+            <video controls className="w-full h-full object-contain" data-testid="video-vests">
               <source src="https://idoxegq.sufydely.com/mv_ternos/video_colete.mp4" type="video/mp4" />
               Seu navegador não suporta vídeos.
             </video>
@@ -517,6 +536,80 @@ function MeasurementsSection() {
   );
 }
 
+function BenefitsSection() {
+  const benefits = [
+    {
+      icon: Award,
+      title: "Qualidade Premium",
+      description: "Ternos e coletes confeccionados com tecidos de altíssima qualidade e acabamento impecável"
+    },
+    {
+      icon: Users,
+      title: "Atendimento Personalizado",
+      description: "Equipe especializada pronta para ajudar você a encontrar o traje perfeito para cada ocasião"
+    },
+    {
+      icon: Clock,
+      title: "5 Anos de Experiência",
+      description: "Tradição e expertise consolidadas no mercado de alfaiataria masculina"
+    },
+    {
+      icon: Sparkles,
+      title: "Modelagem Moderna",
+      description: "Cortes slim fit que valorizam o corpo masculino com elegância e sofisticação"
+    }
+  ];
+
+  return (
+    <section className="py-24 bg-card" data-testid="section-benefits">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="font-serif text-4xl md:text-5xl font-bold mb-4" data-testid="text-benefits-title">
+            Por Que Escolher a MV Ternos?
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Diferenciais que fazem da MV Ternos a melhor escolha para sua elegância
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+          {benefits.map((benefit, index) => (
+            <Card 
+              key={index} 
+              className="p-8 text-center hover-elevate transition-all duration-300 group"
+              data-testid={`card-benefit-${index}`}
+            >
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-6 group-hover:bg-primary/20 transition-colors">
+                <benefit.icon className="h-8 w-8 text-primary" />
+              </div>
+              <h3 className="font-serif text-xl font-bold mb-3" data-testid={`text-benefit-title-${index}`}>
+                {benefit.title}
+              </h3>
+              <p className="text-muted-foreground" data-testid={`text-benefit-desc-${index}`}>
+                {benefit.description}
+              </p>
+            </Card>
+          ))}
+        </div>
+
+        <div className="text-center mt-16">
+          <Button 
+            asChild 
+            size="lg" 
+            className="bg-primary hover:bg-primary/90 text-lg px-12 py-6"
+            data-testid="button-benefits-whatsapp"
+          >
+            <a href={WHATSAPP_BASE_URL} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="mr-2 h-5 w-5" />
+              Fale com Nossos Especialistas
+            </a>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function AboutSection() {
   return (
     <section id="sobre" className="py-24 bg-background" data-testid="section-about">
@@ -580,7 +673,7 @@ function Footer() {
   return (
     <footer className="bg-card border-t border-border py-16" data-testid="footer-main">
       <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-3 gap-12 mb-12">
+        <div className="grid md:grid-cols-2 gap-12 mb-12">
           <div>
             <div className="flex items-center gap-2 mb-4">
               <img
@@ -600,50 +693,18 @@ function Footer() {
             <h3 className="font-serif text-xl font-semibold mb-4" data-testid="text-footer-contact">
               Contato
             </h3>
-            <div className="space-y-3 text-muted-foreground">
-              <a
-                href={WHATSAPP_BASE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-primary transition-colors"
-                data-testid="link-footer-whatsapp"
-              >
-                <Phone className="h-4 w-4" />
-                (35) 98433-3493
-              </a>
-              <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4" />
-                contato@mvternos.com.br
+            <a
+              href={WHATSAPP_BASE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 text-lg hover:text-primary transition-colors group"
+              data-testid="link-footer-whatsapp"
+            >
+              <div className="p-3 bg-primary rounded-full group-hover:scale-110 transition-transform">
+                <Phone className="h-5 w-5 text-white" />
               </div>
-              <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4" />
-                Centro da Cidade
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="font-serif text-xl font-semibold mb-4" data-testid="text-footer-social">
-              Redes Sociais
-            </h3>
-            <div className="flex gap-4">
-              <a
-                href={WHATSAPP_BASE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-primary rounded-full hover:bg-primary/90 transition-colors"
-                data-testid="link-footer-whatsapp-icon"
-              >
-                <MessageCircle className="h-5 w-5 text-white" />
-              </a>
-              <a
-                href="#"
-                className="p-3 bg-secondary rounded-full hover:bg-secondary/80 transition-colors"
-                data-testid="link-footer-instagram"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-            </div>
+              <span className="font-semibold">(35) 98433-3493</span>
+            </a>
           </div>
         </div>
 
@@ -680,6 +741,7 @@ export default function Home() {
       <SuitsSection />
       <VestsSection />
       <MeasurementsSection />
+      <BenefitsSection />
       <AboutSection />
       <Footer />
       <FloatingWhatsAppButton />
