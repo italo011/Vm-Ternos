@@ -3,7 +3,7 @@ import { MessageCircle, ChevronLeft, ChevronRight, Phone, MapPin, Mail, Instagra
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
-const WHATSAPP_NUMBER = "553598433493";
+const WHATSAPP_NUMBER = "5535984333493";
 
 function getWhatsAppLink(message: string = "Tenho interesse nesse produto") {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -14,59 +14,59 @@ const WHATSAPP_BASE_URL = getWhatsAppLink();
 const products = [
   {
     id: 1,
-    name: "Terno Slim Xadrez Chumbo",
-    image: "https://idoxegq.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.33%20(1).jpeg",
+    name: "Terno Slim Cinza",
+    image: "https://idoxegs.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.33%20(1).jpeg",
   },
   {
     id: 2,
     name: "Terno Slim Bege Clássico",
-    image: "https://idoxegq.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.33.jpeg",
+    image: "http://idoxegs.sufydely.com/mv_ternos/terno_marrom.jpeg",
   },
   {
     id: 3,
-    name: "Terno Slim Azul Elegante",
-    image: "https://idoxegq.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.34.jpeg",
+    name: "Terno Slim Preto Elegante",
+    image: "https://idoxegs.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.34.jpeg",
   },
   {
     id: 4,
     name: "Terno Slim Cinza Premium",
-    image: "https://idoxegq.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.35.jpeg",
+    image: "https://idoxegs.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.35.jpeg",
   },
   {
     id: 5,
-    name: "Terno Slim Preto Sofisticado",
-    image: "https://idoxegq.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.40.jpeg",
+    name: "Terno Slim Azul Sofisticado",
+    image: "https://idoxegs.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.40.jpeg",
   },
   {
     id: 6,
     name: "Terno Slim Marrom Refinado",
-    image: "https://idoxegq.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.44%20(1).jpeg",
+    image: "https://idoxegs.sufydely.com/mv_ternos/terno_bege.jpeg",
   },
 ];
 
 const vests = [
   {
     id: 7,
-    name: "Colete Social Azul Marinho",
-    image: "https://idoxegq.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.45.jpeg",
+    name: "Colete Social Azul Bebê",
+    image: "https://idoxegs.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.45.jpeg",
   },
   {
     id: 8,
-    name: "Colete Social Cinza Clássico",
-    image: "https://idoxegq.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.48.jpeg",
+    name: "Colete Social Cinza Claro Gelo",
+    image: "https://idoxegs.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.48.jpeg",
   },
   {
     id: 9,
-    name: "Colete Social Preto Elegante",
-    image: "https://idoxegq.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.50.jpeg",
+    name: "Colete Social Azul Royal",
+    image: "https://idoxegs.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.50.jpeg",
   },
 ];
 
 const heroImages = [
-  "https://idoxegq.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.33%20(1).jpeg",
-  "https://idoxegq.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.34.jpeg",
-  "https://idoxegq.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.40.jpeg",
-  "https://idoxegq.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.45.jpeg",
+  "https://idoxegs.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.33%20(1).jpeg",
+  "https://idoxegs.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.34.jpeg",
+  "https://idoxegs.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.40.jpeg",
+  "https://idoxegs.sufydely.com/mv_ternos/WhatsApp%20Image%202025-11-11%20at%2010.21.45.jpeg",
 ];
 
 function ProductCard({ product }: { product: { id: number; name: string; image: string } }) {
@@ -140,12 +140,12 @@ function Navigation() {
           <div className="flex items-center justify-between h-20">
             <div className="flex items-center gap-2">
               <img
-                src="https://idoxegq.sufydely.com/mv_ternos/logo_mv_ternos.jpg"
-                alt="MV Ternos"
+                src="https://idoxegs.sufydely.com/mv_ternos/logo_mv_ternos.jpg"
+                alt="VM Ternos"
                 className="h-12 w-auto rounded-md"
                 data-testid="img-logo"
               />
-              <span className="font-serif text-xl md:text-2xl font-bold text-foreground">MV Ternos</span>
+              <span className="font-serif text-xl md:text-2xl font-bold text-foreground">VM Ternos</span>
             </div>
 
             <div className="hidden md:flex items-center gap-8">
@@ -193,7 +193,11 @@ function Navigation() {
               </button>
               <Button asChild className="bg-primary" data-testid="button-nav-whatsapp">
                 <a href={WHATSAPP_BASE_URL} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="mr-2 h-4 w-4" />
+                  <img
+                    src="/whatsapp.png" 
+                    alt="WhatsApp"
+                    className="mr-2 h-8 w-8 object-contain"
+                  />
                   WhatsApp
                 </a>
               </Button>
@@ -302,7 +306,7 @@ function HeroCarousel() {
         <div className="container mx-auto px-6 text-center">
           <div className="mb-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 backdrop-blur-sm border border-primary/30">
             <Sparkles className="h-4 w-4 text-primary" />
-            <span className="text-sm font-semibold text-white">5 Anos de Excelência</span>
+            <span className="text-sm font-semibold text-white">+5 Anos de Excelência</span>
           </div>
           <h1
             className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 animate-in fade-in slide-in-from-bottom-4 duration-1000"
@@ -381,7 +385,7 @@ function StorePresentation() {
               Conheça Nossa Loja
             </h2>
             <p className="text-lg text-muted-foreground mb-6" data-testid="text-store-description">
-              Localizada no coração da cidade, a MV Ternos oferece um espaço acolhedor e sofisticado para você
+              Localizada no coração da cidade, a VM Ternos oferece um espaço acolhedor e sofisticado para você
               encontrar o traje perfeito. Nossa equipe especializada está pronta para oferecer um atendimento
               personalizado e ajudá-lo a escolher o modelo ideal para cada ocasião.
             </p>
@@ -400,10 +404,10 @@ function StorePresentation() {
             <video
               controls
               className="w-full h-full object-contain"
-              poster="https://idoxegq.sufydely.com/mv_ternos/Loja.jpeg"
+              poster="https://idoxegs.sufydely.com/mv_ternos/Loja.jpeg"
               data-testid="video-store"
             >
-              <source src="https://idoxegq.sufydely.com/mv_ternos/%234%20MV%20Ternos.mp4" type="video/mp4" />
+              <source src="https://idoxegs.sufydely.com/mv_ternos/%234%20MV%20Ternos.mp4" type="video/mp4" />
               Seu navegador não suporta vídeos.
             </video>
           </div>
@@ -429,7 +433,7 @@ function SuitsSection() {
         <div className="mb-16">
           <div className="relative aspect-video max-w-4xl mx-auto rounded-lg overflow-hidden mb-8 bg-black">
             <video controls className="w-full h-full object-contain" data-testid="video-suits">
-              <source src="https://idoxegq.sufydely.com/mv_ternos/video_apresentacao_ternos.mp4" type="video/mp4" />
+              <source src="https://idoxegs.sufydely.com/mv_ternos/video_apresentacao_ternos.mp4" type="video/mp4" />
               Seu navegador não suporta vídeos.
             </video>
           </div>
@@ -461,7 +465,7 @@ function VestsSection() {
         <div className="mb-16">
           <div className="relative aspect-video max-w-4xl mx-auto rounded-lg overflow-hidden mb-8 bg-black">
             <video controls className="w-full h-full object-contain" data-testid="video-vests">
-              <source src="https://idoxegq.sufydely.com/mv_ternos/video_colete.mp4" type="video/mp4" />
+              <source src="https://idoxegs.sufydely.com/mv_ternos/video_colete.mp4" type="video/mp4" />
               Seu navegador não suporta vídeos.
             </video>
           </div>
@@ -497,7 +501,7 @@ function MeasurementsSection() {
             </h3>
             <div className="aspect-square relative rounded-lg overflow-hidden">
               <img
-                src="https://idoxegq.sufydely.com/mv_ternos/medida.jpeg"
+                src="https://idoxegs.sufydely.com/mv_ternos/medida.jpeg"
                 alt="Tabela de Medidas - Ternos"
                 className="w-full h-full object-contain"
                 data-testid="img-measurements-suits"
@@ -511,7 +515,7 @@ function MeasurementsSection() {
             </h3>
             <div className="aspect-square relative rounded-lg overflow-hidden">
               <img
-                src="https://idoxegq.sufydely.com/mv_ternos/medida_colete.jpeg"
+                src="https://idoxegs.sufydely.com/mv_ternos/medida_colete.jpeg"
                 alt="Tabela de Medidas - Coletes"
                 className="w-full h-full object-contain"
                 data-testid="img-measurements-vests"
@@ -565,10 +569,10 @@ function BenefitsSection() {
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="font-serif text-4xl md:text-5xl font-bold mb-4" data-testid="text-benefits-title">
-            Por Que Escolher a MV Ternos?
+            Por Que Escolher a VM Ternos?
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Diferenciais que fazem da MV Ternos a melhor escolha para sua elegância
+            Diferenciais que fazem da VM Ternos a melhor escolha para sua elegância
           </p>
         </div>
 
@@ -617,8 +621,8 @@ function AboutSection() {
         <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
           <div className="relative aspect-square rounded-lg overflow-hidden">
             <img
-              src="https://idoxegq.sufydely.com/mv_ternos/Loja.jpeg"
-              alt="MV Ternos - Loja"
+              src="https://idoxegs.sufydely.com/mv_ternos/Loja.jpeg"
+              alt="VM Ternos - Loja"
               className="w-full h-full object-cover"
               data-testid="img-about"
             />
@@ -626,12 +630,12 @@ function AboutSection() {
 
           <div>
             <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6" data-testid="text-about-title">
-              Sobre a MV Ternos
+              Sobre a VM Ternos
             </h2>
             <div className="space-y-4 text-lg text-muted-foreground">
               <p data-testid="text-about-p1">
-                Com <span className="text-primary font-semibold">5 anos de experiência</span> no mercado de
-                alfaiataria masculina, a MV Ternos consolidou-se como referência em elegância e qualidade na região.
+                Com <span className="text-primary font-semibold">+5 anos de experiência</span> no mercado de
+                alfaiataria masculina, a VM Ternos consolidou-se como referência em elegância e qualidade na região.
               </p>
               <p data-testid="text-about-p2">
                 Nossa missão é oferecer ternos e coletes que valorizem a imagem masculina, combinando modelagem
@@ -677,14 +681,14 @@ function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <img
-                src="https://idoxegq.sufydely.com/mv_ternos/logo_mv_ternos.jpg"
-                alt="MV Ternos"
+                src="https://idoxegs.sufydely.com/mv_ternos/logo_mv_ternos.jpg"
+                alt="VM Ternos"
                 className="h-10 w-auto rounded-md"
               />
-              <span className="font-serif text-2xl font-bold">MV Ternos</span>
+              <span className="font-serif text-2xl font-bold">VM Ternos</span>
             </div>
             <p className="text-muted-foreground">
-              Alfaiataria masculina de qualidade há 5 anos no mercado. Elegância e sofisticação para todas as
+              Alfaiataria masculina de qualidade há +5 anos no mercado. Elegância e sofisticação para todas as
               ocasiões.
             </p>
           </div>
@@ -710,7 +714,7 @@ function Footer() {
 
         <div className="pt-8 border-t border-border text-center text-muted-foreground">
           <p data-testid="text-footer-copyright">
-            © {new Date().getFullYear()} MV Ternos. Todos os direitos reservados.
+            © {new Date().getFullYear()} VM Ternos. Todos os direitos reservados.
           </p>
         </div>
       </div>
@@ -724,10 +728,13 @@ function FloatingWhatsAppButton() {
       href={WHATSAPP_BASE_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 p-4 bg-primary rounded-full shadow-lg hover:scale-110 transition-transform animate-pulse"
+      className="fixed bottom-6 right-6 z-50 p-0"
       data-testid="button-floating-whatsapp"
     >
-      <MessageCircle className="h-6 w-6 text-white" />
+      <img
+        src="/whatsapp.png"
+        className="h-14 w-14 object-contain animate-pulse hover:scale-110 transition-transform"
+      />
     </a>
   );
 }
